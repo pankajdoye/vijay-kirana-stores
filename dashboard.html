@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <script>
+        if (sessionStorage.getItem('isLoggedIn') !== 'true') {
+            window.location.href = 'index.html';
+        }
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vijay Kirana Store</title>
+    <!-- Simple Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Sidebar / Navbar -->
+    <nav class="sidebar" id="sidebar">
+        <div class="logo">
+            <div class="logo-icon"><i class="fa-solid fa-store"></i></div>
+            <h2>Vijay Kirana</h2>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#dashboard" class="active" data-section="dashboard"><i class="fa-solid fa-house"></i> <span>Home</span></a></li>
+            <li><a href="#customers" data-section="customers"><i class="fa-solid fa-users"></i> <span>Customers</span></a></li>
+            <li><a href="#stock" data-section="stock"><i class="fa-solid fa-box"></i> <span>Stock</span></a></li>
+            <li><a href="#payments" data-section="payments"><i class="fa-solid fa-indian-rupee-sign"></i> <span>Payments</span></a></li>
+            <li><a href="#suppliers" data-section="suppliers"><i class="fa-solid fa-truck"></i> <span>Suppliers</span></a></li>
+            <li style="margin-top: auto; padding-top: 2rem;"><a href="#" id="logoutBtn" style="color: var(--red-dark);"><i class="fa-solid fa-right-from-bracket"></i> <span>Logout</span></a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+        <!-- Top Header (Mobile menu button and profile) -->
+        <header class="top-header">
+            <button id="menu-btn" class="menu-btn"><i class="fa-solid fa-bars"></i></button>
+            <div class="header-right">
+                <div class="top-search-wrap">
+                    <input type="text" id="globalSearchInput" class="top-search-input" placeholder="Search section...">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </div>
+                <button id="themeToggleBtn" class="theme-toggle-btn" title="Toggle dark mode">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <div class="store-badge">
+                    <span class="pulse-dot"></span> Open Today
+                </div>
+                <div class="profile">
+                    <img src="https://ui-avatars.com/api/?name=Vijay+Owner&background=4caf50&color=fff" alt="Owner Avatar">
+                </div>
+            </div>
+        </header>
+
+        <div class="content-wrapper">
+            <!-- 2. Dashboard Section -->
+            <section id="dashboard" class="page-section active fade-in">
+                <div class="section-header">
+                    <h2>Dashboard Overview</h2>
+                    <p>Welcome back, Vijay!</p>
+                </div>
+                
+                <div class="dashboard-cards">
+                    <div class="stat-card">
+                        <div class="stat-icon bg-green"><i class="fa-solid fa-chart-line"></i></div>
+                        <div class="stat-info">
+                            <h3>Total Sales</h3>
+                            <p class="amount">₹45,000</p>
+                        </div>
+                    </div>
+                    <div class="stat-card clickable-card" id="monthlySalesCard" style="cursor: pointer; transition: transform 0.2s; position: relative;">
+                        <div class="stat-icon bg-blue"><i class="fa-solid fa-wallet"></i></div>
+                        <div class="stat-info">
+                            <h3>Monthly Income <i class="fa-solid fa-circle-info" style="font-size: 0.8em; color: var(--text-muted)"></i></h3>
+                            <p class="amount">₹1,20,000</p>
+                        </div>
+                    </div>
+                    <div class="stat-card clickable-card" id="pendingPaymentsCard" style="cursor: pointer; transition: transform 0.2s; position: relative;">
+                        <div class="stat-icon bg-red"><i class="fa-solid fa-clock"></i></div>
+                        <div class="stat-info">
+                            <h3>Pending Payments</h3>
+                            <p class="amount text-red">₹8,500</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon bg-yellow"><i class="fa-solid fa-users"></i></div>
+                        <div class="stat-info">
+                            <h3>Customers</h3>
+                            <p class="amount">120</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="quick-stats-row simple-summary-row">
+                    <div class="quick-stat-chip">
+                        <span class="label">Delayed Payments</span>
+                        <strong id="delayedPaymentsCount">0</strong>
+                    </div>
+                    <div class="quick-stat-chip">
+                        <span class="label">Low Stock Items</span>
+                        <strong id="lowStockItemsCount">1</strong>
+                    </div>
+                    <div class="quick-stat-chip">
+                        <span class="label">Online Income</span>
+                        <strong id="onlineIncomeTotal">₹0</strong>
+                    </div>
+                </div>
+
+                <div class="simple-income-card">
+                    <div class="simple-income-head">
+                        <h3>Online Income Sources</h3>
+                        <div class="actions" style="display: flex; gap: 10px;">
+                            <button id="onlineIncomePdfBtn" class="btn btn-secondary"><i class="fa-solid fa-file-pdf"></i> PDF</button>
+                            <button id="onlineIncomeCsvBtn" class="btn btn-secondary"><i class="fa-solid fa-file-csv"></i> CSV</button>
+                        </div>
+                    </div>
+                    <div class="online-income-grid" id="onlineIncomeGrid"></div>
+                </div>
+            </section>
+
+            <!-- 3. Customers Section -->
+            <section id="customers" class="page-section fade-in">
+                <div class="section-header" style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 10px;">
+                    <div>
+                        <h2>Customers</h2>
+                        <p>Manage your regular customers</p>
+                    </div>
+                    <button id="addCustomerBtn" class="btn btn-primary"><i class="fa-solid fa-user-plus"></i> Add Customer</button>
+                </div>
+                
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Customer Name</th>
+                                <th>Phone</th>
+                                <th>Address</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="customersTableBody">
+                            <!-- Populated via JS -->
+                        </tbody>
+                    </table>
+                </div>
+                <div class="pagination-controls" style="display: flex; justify-content: center; align-items: center; gap: 15px; margin-top: 20px;">
+                    <button class="btn btn-secondary" id="prevPageBtn" disabled>Previous</button>
+                    <span id="pageIndicator" style="font-weight: 500;">Page 1</span>
+                    <button class="btn btn-secondary" id="nextPageBtn">Next</button>
+                </div>
+            </section>
+
+            <!-- 4. Grocery Stock Section -->
+            <section id="stock" class="page-section fade-in">
+                <div class="section-header" style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 10px;">
+                    <div>
+                        <h2>Grocery Stock</h2>
+                        <p>Current inventory and prices</p>
+                    </div>
+                    <button id="addStockBtn" class="btn btn-primary"><i class="fa-solid fa-plus"></i> Add Stock</button>
+                </div>
+                
+                <div class="products-grid" id="stockProductsGrid"></div>
+            </section>
+
+            <!-- 5. Payments Section -->
+            <section id="payments" class="page-section fade-in">
+                <div class="section-header" style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 15px;">
+                    <div>
+                        <h2>Payments Tracker</h2>
+                        <p>Recent transactions and pending dues</p>
+                    </div>
+                    <div class="actions" style="display: flex; gap: 10px;">
+                        <button id="filterDelayedBtn" class="btn btn-outline">>5 Days Delayed</button>
+                        <button id="paymentsPdfBtn" class="btn btn-secondary"><i class="fa-solid fa-file-pdf"></i> Download PDF</button>
+                        <button id="paymentsCsvBtn" class="btn btn-secondary"><i class="fa-solid fa-file-csv"></i> Download CSV</button>
+                    </div>
+                </div>
+                
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Customer Name</th>
+                                <th>Amount</th>
+                                <th>Due Date</th>
+                                <th>Delay</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="paymentsTableBody">
+                            <!-- Populated via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 6. Suppliers Section -->
+            <section id="suppliers" class="page-section fade-in">
+                <div class="section-header">
+                    <h2>Suppliers</h2>
+                    <p>Your wholesale contacts</p>
+                </div>
+                
+                <div class="suppliers-grid">
+                    <div class="supplier-card clickable-supplier" data-supplier="reliance" style="cursor: pointer;">
+                        <div class="supplier-img">
+                            <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=900&q=80&auto=format&fit=crop" alt="Reliance Wholesale" onerror="this.onerror=null;this.src='https://picsum.photos/seed/supplier1/900/500';">
+                        </div>
+                        <div class="supplier-info">
+                            <h4>Reliance Wholesale</h4>
+                            <p class="category">FMCG & Groceries</p>
+                            <div class="supplier-actions">
+                                <button class="btn btn-primary"><i class="fa-solid fa-phone"></i> Call</button>
+                                <button class="btn btn-secondary"><i class="fa-solid fa-box"></i> Order</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="supplier-card clickable-supplier" data-supplier="metro" style="cursor: pointer;">
+                        <div class="supplier-img">
+                            <img src="https://images.unsplash.com/photo-1601599963565-b7f6d7f1c2aa?w=900&q=80&auto=format&fit=crop" alt="Metro" onerror="this.onerror=null;this.src='https://picsum.photos/seed/supplier2/900/500';">
+                        </div>
+                        <div class="supplier-info">
+                            <h4>Metro Cash & Carry</h4>
+                            <p class="category">Bulk Supplies</p>
+                            <div class="supplier-actions">
+                                <button class="btn btn-primary"><i class="fa-solid fa-phone"></i> Call</button>
+                                <button class="btn btn-secondary"><i class="fa-solid fa-box"></i> Order</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="supplier-card clickable-supplier" data-supplier="local" style="cursor: pointer;">
+                        <div class="supplier-img">
+                            <img src="https://images.unsplash.com/photo-1488459716781-31db52582fe9?w=900&q=80&auto=format&fit=crop" alt="Local Supplier" onerror="this.onerror=null;this.src='https://picsum.photos/seed/supplier3/900/500';">
+                        </div>
+                        <div class="supplier-info">
+                            <h4>Local Farm Supplier</h4>
+                            <p class="category">Daily Fresh Items</p>
+                            <div class="supplier-actions">
+                                <button class="btn btn-primary"><i class="fa-solid fa-phone"></i> Call</button>
+                                <button class="btn btn-secondary"><i class="fa-solid fa-box"></i> Order</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Modals Overlay -->
+    <div class="modal-overlay" id="modalOverlay">
+        
+        <!-- Supplier Modal -->
+        <div class="custom-modal" id="supplierModal">
+            <button class="close-modal"><i class="fa-solid fa-times"></i></button>
+            <h3 id="modSupName">Supplier Name</h3>
+            <p style="color: var(--text-muted); margin-bottom: 15px; font-size: 0.95rem;">
+                <i class="fa-solid fa-phone"></i> <span id="modSupContact"></span> <br> 
+                <i class="fa-solid fa-location-dot"></i> <span id="modSupAddress"></span>
+            </p>
+            <div style="background: var(--bg-color); padding: 15px; border-radius: 10px; margin-bottom: 20px; font-size: 0.95rem;">
+                <div style="margin-bottom: 5px;"><strong>Products:</strong> <span id="modSupProducts"></span></div>
+                <div><strong>Last Order:</strong> <span id="modSupLastOrder"></span></div>
+            </div>
+            
+            <button class="btn btn-primary w-100" id="showOrderFormBtn" style="width: 100%; justify-content: center; padding: 12px; margin-bottom: 14px;">Order Now</button>
+
+            <div class="order-form-container" id="supplierOrderFormContainer" style="border-top: 1px solid var(--border-color); padding-top: 20px; display: none;">
+                <h4 style="margin-bottom: 15px; font-size: 1.1rem;">Place New Order</h4>
+                <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+                    <input type="text" id="orderProduct" class="form-control" style="flex: 2;" placeholder="Product name">
+                    <input type="number" id="orderQty" class="form-control" style="flex: 1;" placeholder="Qty">
+                </div>
+                <button class="btn btn-secondary w-100" id="submitOrderBtn" style="width: 100%; justify-content: center; padding: 12px;">Submit Order</button>
+                <div id="orderSuccessMsg" style="color: var(--primary-color); margin-top: 15px; display: none; text-align: center; font-weight: 600;">
+                    <i class="fa-solid fa-check-circle"></i> Order placed successfully
+                </div>
+            </div>
+        </div>
+
+        <!-- Monthly Sales Modal -->
+        <div class="custom-modal" id="salesModal" style="max-width: 600px; width: 90%;">
+            <button class="close-modal"><i class="fa-solid fa-times"></i></button>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px;">
+                <h3 style="margin: 0;">Day-wise Monthly Sales</h3>
+                <div style="display: flex; gap: 8px;">
+                    <button class="btn btn-secondary" id="downloadPdfBtn" style="padding: 6px 12px; font-size: 0.85rem;"><i class="fa-solid fa-file-pdf"></i> Download PDF</button>
+                    <button class="btn btn-secondary" id="downloadCsvBtn" style="padding: 6px 12px; font-size: 0.85rem;"><i class="fa-solid fa-file-csv"></i> Download CSV</button>
+                    <button class="btn btn-primary" id="toggleSalesEditBtn" style="padding: 6px 12px; font-size: 0.85rem;"><i class="fa-solid fa-pen-to-square"></i> Edit Data</button>
+                </div>
+            </div>
+            <div id="salesMiniChart" style="display: grid; grid-template-columns: repeat(30, minmax(8px, 1fr)); gap: 3px; align-items: end; height: 80px; margin-bottom: 14px;"></div>
+            <div style="max-height: 400px; overflow-y: auto; padding-right: 5px;" class="custom-scrollbar">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Day</th>
+                            <th>Sales Amount (₹)</th>
+                            <th>Edit Value</th>
+                        </tr>
+                    </thead>
+                    <tbody id="salesTableBody">
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Add Customer Modal -->
+        <div class="custom-modal" id="customerModal" style="max-width: 520px; width: 92%;">
+            <button class="close-modal"><i class="fa-solid fa-times"></i></button>
+            <h3>Add Customer</h3>
+            <div style="margin-top: 14px; display: grid; gap: 10px;">
+                <input type="text" id="newCustomerName" class="form-control" placeholder="Customer name">
+                <input type="text" id="newCustomerPhone" class="form-control" placeholder="10-digit phone number">
+                <input type="text" id="newCustomerAddress" class="form-control" placeholder="City / address">
+                <select id="newCustomerStatus" class="form-control">
+                    <option value="paid">Paid</option>
+                    <option value="pending">Pending</option>
+                </select>
+                <input type="number" id="newCustomerPendingAmount" class="form-control" placeholder="Pending amount (if any)">
+                <button id="saveCustomerBtn" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> Save Customer</button>
+            </div>
+        </div>
+
+        <!-- Add Stock Modal -->
+        <div class="custom-modal" id="stockModal" style="max-width: 520px; width: 92%;">
+            <button class="close-modal"><i class="fa-solid fa-times"></i></button>
+            <h3>Add Stock Item</h3>
+            <div style="margin-top: 14px; display: grid; gap: 10px;">
+                <input type="text" id="newStockName" class="form-control" placeholder="Item name">
+                <input type="text" id="newStockPrice" class="form-control" placeholder="Price (e.g. ₹120/kg)">
+                <select id="newStockStatus" class="form-control">
+                    <option value="in-stock">In Stock</option>
+                    <option value="low-stock">Low Stock</option>
+                </select>
+                <div style="display: flex; flex-direction: column; gap: 5px;">
+                    <label for="newStockImageFile" style="font-size: 0.9rem; color: var(--text-color);">Upload Image</label>
+                    <input type="file" id="newStockImageFile" class="form-control" accept="image/*">
+                </div>
+                <button id="saveStockBtn" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> Save Item</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
